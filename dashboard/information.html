@@ -1,5 +1,4 @@
 {{define "information"}}<!-- START templates/dashboard/information.html -->
-{{/* panels before 2.0.41 have no .LastCountry, they show no flag */}}
 {{/* label over value rows split by rules, the row's link or copy button sits on the right */}}
 <section id="dashboard_info" aria-labelledby="dashboard_info_heading"
     class="rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950 xl:col-span-1"
@@ -36,7 +35,7 @@
             {{if .LastIP}}
             <dd class="flex min-w-0 items-center gap-2">
                 <a {{if .UserAllowed.login_history}}href="/account/login-history"{{end}} id="last-ip" class="truncate font-mono font-medium text-gray-900 hover:text-blue-500 dark:text-gray-50">{{.LastIP}}</a>
-                {{if ge .PanelVersion "2.0.41"}}{{with .LastCountry}}<img src="/static/flags/{{.}}.png" alt="{{upper .}}" title="{{upper .}}" class="h-3 w-4 shrink-0 rounded-xs">{{end}}{{end}}
+                {{with .LastCountry}}<img src="/static/flags/{{.}}.png" alt="{{upper .}}" title="{{upper .}}" class="h-3 w-4 shrink-0 rounded-xs">{{end}}
                 {{if .LastLoginAgo}}<span class="whitespace-nowrap text-gray-500" title="{{.LastLoginTime}}">{{.LastLoginAgo}}</span>{{end}}
             </dd>
             {{if .UserAllowed.login_history}}<dd class="ml-auto"><a href="/account/login-history" class="text-blue-500 hover:underline hover:underline-offset-4">{{.T.Get "History"}}</a></dd>{{end}}
