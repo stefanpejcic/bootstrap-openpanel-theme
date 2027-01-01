@@ -1,6 +1,6 @@
 # bootstrap-openpanel-theme
 
-Starter theme for the OpenPanel 2.x user panel. It holds the same templates that are built into OpenPanel, so it looks exactly like the default panel. Fork or copy it and change only what you need.
+The classic look of the OpenPanel user panel, made from the panel's own templates. Use it as a start for your own theme: fork or copy it and change only what you need.
 
 ![Screenshot](screenshot.png)
 
